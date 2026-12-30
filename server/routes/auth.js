@@ -1,5 +1,5 @@
 import express from 'express';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { config } from '../config/env.js';
@@ -20,7 +20,7 @@ const loginSchema = z.object({
 
 function signToken(user) {
   return jwt.sign(
-    { sub: user.id, email: user.email, name: user.name },
+    { sub: user.id, email: user.email, name: user.name, role: user.role || 'dispatcher' },
     config.jwtSecret,
     { expiresIn: '7d' }
   );
@@ -45,7 +45,7 @@ router.post('/register', async (req, res, next) => {
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const user = await db.users.create({ name, email, passwordHash });
+    const user = await db.users.create({ name, email, passwordHash, role: 'dispatcher' });
     const token = signToken(user);
 
     return res.status(201).json({
@@ -54,6 +54,7 @@ router.post('/register', async (req, res, next) => {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     });
   } catch (err) {
@@ -92,6 +93,7 @@ router.post('/login', async (req, res, next) => {
         id: user.id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     });
   } catch (err) {

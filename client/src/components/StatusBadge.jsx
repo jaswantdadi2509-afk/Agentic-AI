@@ -1,72 +1,87 @@
 import {
   AlertTriangle,
+  CheckCircle2,
+  Clock,
   Route,
+  ShieldAlert,
   ShieldCheck,
-  ShieldX,
   XCircle,
 } from 'lucide-react';
 
-const STATUS_STYLES = {
-  AUTO_REROUTED: {
-    label: 'Auto Rerouted',
+const SHIPMENT_STATUS_STYLES = {
+  in_transit: {
+    label: 'In Transit',
     className:
-      'bg-emerald-500/15 text-emerald-300 ring-emerald-400/30 shadow-sm shadow-emerald-950/50',
-    icon: Route,
+      'bg-sky-500/15 text-sky-700 ring-sky-500/30 dark:text-sky-300 dark:ring-sky-400/30',
+    icon: Clock,
   },
-  POLICY_REJECTED: {
-    label: 'Policy Rejected',
+  delayed: {
+    label: 'Delayed',
     className:
-      'bg-rose-500/15 text-rose-300 ring-rose-400/30 shadow-sm shadow-rose-950/50',
-    icon: XCircle,
-  },
-  NEEDS_DISPATCHER_REVIEW: {
-    label: 'Needs Dispatcher Review',
-    className:
-      'bg-amber-500/15 text-amber-300 ring-amber-400/35 shadow-sm shadow-amber-950/50',
+      'bg-amber-500/15 text-amber-700 ring-amber-500/35 dark:text-amber-300 dark:ring-amber-400/35',
     icon: AlertTriangle,
   },
-  DISPATCHER_APPROVED: {
-    label: 'Dispatcher Approved',
+  rerouted: {
+    label: 'Rerouted',
     className:
-      'bg-cyan-500/15 text-cyan-300 ring-cyan-400/35 shadow-sm shadow-cyan-950/50',
+      'bg-emerald-500/15 text-emerald-700 ring-emerald-500/30 dark:text-emerald-300 dark:ring-emerald-400/30',
+    icon: Route,
+  },
+  delivered: {
+    label: 'Delivered',
+    className:
+      'bg-slate-500/15 text-slate-700 ring-slate-400/30 dark:text-slate-300 dark:ring-slate-400/25',
+    icon: CheckCircle2,
+  },
+  cancelled: {
+    label: 'Cancelled',
+    className:
+      'bg-rose-500/15 text-rose-700 ring-rose-500/30 dark:text-rose-300 dark:ring-rose-400/30',
+    icon: XCircle,
+  },
+};
+
+const RISK_STYLES = {
+  Low: {
+    className:
+      'bg-emerald-500/15 text-emerald-700 ring-emerald-500/30 dark:text-emerald-300 dark:ring-emerald-400/30',
     icon: ShieldCheck,
   },
-  DISPATCHER_REJECTED: {
-    label: 'Dispatcher Rejected',
+  Medium: {
     className:
-      'bg-slate-500/20 text-slate-300 ring-slate-400/30 shadow-sm shadow-black/40',
-    icon: ShieldX,
+      'bg-amber-500/15 text-amber-700 ring-amber-500/35 dark:text-amber-300 dark:ring-amber-400/35',
+    icon: AlertTriangle,
+  },
+  High: {
+    className:
+      'bg-rose-500/15 text-rose-700 ring-rose-500/30 dark:text-rose-300 dark:ring-rose-400/30',
+    icon: ShieldAlert,
   },
 };
 
-const SEVERITY_STYLES = {
-  low: 'bg-slate-800/80 text-slate-300 ring-slate-700/80',
-  medium: 'bg-sky-500/15 text-sky-300 ring-sky-400/25',
-  high: 'bg-amber-500/15 text-amber-300 ring-amber-400/25',
-  critical: 'bg-rose-500/15 text-rose-300 ring-rose-400/30',
-};
-
-export function StatusBadge({ status }) {
-  const cfg = STATUS_STYLES[status] || STATUS_STYLES.NEEDS_DISPATCHER_REVIEW;
+export function ShipmentStatusBadge({ status }) {
+  const cfg = SHIPMENT_STATUS_STYLES[status] || SHIPMENT_STATUS_STYLES.in_transit;
   const Icon = cfg.icon;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${cfg.className}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${cfg.className}`}
     >
-      <Icon className="h-3.5 w-3.5 shrink-0" />
+      <Icon className="h-3 w-3 shrink-0" />
       {cfg.label}
     </span>
   );
 }
 
-export function SeverityBadge({ severity }) {
-  const key = String(severity || 'medium').toLowerCase();
-  const cls = SEVERITY_STYLES[key] || SEVERITY_STYLES.medium;
+export function RiskBadge({ riskLevel }) {
+  const key = riskLevel === 'High' || riskLevel === 'Low' ? riskLevel : 'Medium';
+  const cfg = RISK_STYLES[key];
+  const Icon = cfg.icon;
   return (
     <span
-      className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-medium capitalize ring-1 ring-inset ${cls}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset ${cfg.className}`}
     >
-      {key} severity
+      <Icon className="h-3.5 w-3.5 shrink-0" />
+      {key} Risk
     </span>
   );
 }

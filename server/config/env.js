@@ -4,7 +4,7 @@ dotenv.config();
 
 export const config = {
   port: Number(process.env.PORT) || 5000,
-  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  clientUrl: process.env.CLIENT_URL || process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   databaseUrl: process.env.DATABASE_URL || '',
   jwtSecret: process.env.JWT_SECRET || '',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
@@ -21,7 +21,7 @@ export function validateStartupEnv() {
   }
   if (!config.geminiApiKey) {
     console.warn(
-      '[WARN] GEMINI_API_KEY is not set in server/.env. Agent calls will use safe fallback responses until configured.'
+      '[WARN] GEMINI_API_KEY is not set in server/.env. AI optimizer will use deterministic fallback mode until configured.'
     );
   }
 }

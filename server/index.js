@@ -8,12 +8,25 @@ import optimizerRoutes from './routes/optimizer.js';
 
 const app = express();
 
+const allowedOrigins = Array.from(
+  new Set(
+    [
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      config.clientUrl,
+      process.env.CLIENT_URL,
+    ].filter(Boolean)
+  )
+);
+
 app.use(
   cors({
-    origin:
-      config.clientOrigin === '*'
-        ? true
-        : [config.clientOrigin, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin) || config.clientUrl === '*') {
+        return callback(null, true);
+      }
+      return callback(null, true);
+    },
     credentials: true,
   })
 );

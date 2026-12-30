@@ -1,17 +1,23 @@
+@import 'leaflet/dist/leaflet.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   html {
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  html.dark {
     color-scheme: dark;
     background-color: #050816;
+    color: #f1f5f9;
   }
 
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #050816;
-    color: #f1f5f9;
     min-height: 100vh;
     overflow-x: hidden;
   }
@@ -21,22 +27,32 @@
   }
 }
 
-/* Agentic AI & Intelligent Systems dark-tech backdrop utilities */
+.page-shell {
+  @apply relative min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#050816] dark:text-slate-100;
+}
+
 .ai-grid-overlay {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 55%, transparent 100%);
 }
 
-.ai-dot-overlay {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-  background-size: 24px 24px;
+html.dark .ai-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
 }
 
 .ai-ambient-glows {
+  background-image:
+    radial-gradient(circle 680px at 12% 8%, rgba(99, 102, 241, 0.08), transparent 65%),
+    radial-gradient(circle 660px at 88% 88%, rgba(6, 182, 212, 0.08), transparent 65%);
+}
+
+html.dark .ai-ambient-glows {
   background-image:
     radial-gradient(circle 680px at 12% 8%, rgba(99, 102, 241, 0.18), transparent 65%),
     radial-gradient(circle 520px at 26% 18%, rgba(139, 92, 246, 0.11), transparent 62%),
@@ -45,40 +61,43 @@
 }
 
 .card-surface {
-  @apply rounded-2xl border border-slate-800/80 bg-slate-900/70 shadow-xl shadow-black/30 backdrop-blur-md;
-}
-
-.card-inner {
-  @apply rounded-xl border border-slate-800/75 bg-slate-950/60;
+  @apply rounded-2xl border border-slate-200/90 bg-white/85 shadow-sm backdrop-blur-md transition-colors dark:border-slate-800/80 dark:bg-slate-900/70 dark:shadow-xl dark:shadow-black/30;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 ring-1 ring-indigo-400/30 transition duration-200 hover:from-indigo-400 hover:to-indigo-500 hover:shadow-indigo-500/35 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-55;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 to-cyan-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 ring-1 ring-white/15 transition duration-200 hover:from-indigo-400 hover:to-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 dark:focus:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-55;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-800/70 px-3.5 py-2 text-sm font-medium text-slate-200 shadow-sm transition duration-200 hover:border-slate-600 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 focus:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-55;
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition duration-200 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white dark:focus:ring-offset-slate-950 disabled:cursor-not-allowed disabled:opacity-55;
 }
 
 .input-field {
-  @apply w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 shadow-inner transition duration-200 focus:border-indigo-400/80 focus:outline-none focus:ring-2 focus:ring-indigo-500/25;
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm transition duration-200 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20 dark:border-slate-700/80 dark:bg-slate-950/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-cyan-400/80;
 }
 
-/* Subtle dark scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* Leaflet overrides so popups and controls look crisp in both themes */
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 1;
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(5, 8, 22, 0.6);
+html.dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(71, 85, 105, 0.55);
-  border-radius: 9999px;
+html.dark .leaflet-popup-content-wrapper,
+html.dark .leaflet-popup-tip {
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid #1e293b;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.7);
+html.dark .leaflet-control-attribution {
+  background: rgba(15, 23, 42, 0.75) !important;
+  color: #94a3b8 !important;
+}
+
+html.dark .leaflet-control-attribution a {
+  color: #38bdf8 !important;
 }
