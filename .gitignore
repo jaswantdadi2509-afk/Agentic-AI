@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables & secrets
+.env
+server/.env
+client/.env
+*.local
+
+# Build output
+client/dist/
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+node_modules/
+dist/
+server/.env
+_backup_resolvepil*/
+node_modules/
+dist/
+server/.env
+_backup_resolvepil*/
